@@ -1312,5 +1312,16 @@ fun LazyListScope.SettingsTabContent(
         }
     }
 
+    item {
+        var moreAppsOpen by remember { mutableStateOf(false) }
+        Spacer(modifier = Modifier.height(12.dp))
+        MoreAppsRow(onOpen = { moreAppsOpen = true })
+        if (moreAppsOpen) {
+            FullScreenDialog(onDismissRequest = { moreAppsOpen = false }) {
+                MoreAppsPage(onClose = { moreAppsOpen = false })
+            }
+        }
+    }
+
     item { Spacer(modifier = Modifier.height(24.dp)) }
 }
